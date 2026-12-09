@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,7 +39,6 @@ import it.cammino.risuscito.utils.ListeUtils
 import it.cammino.risuscito.utils.Utility
 import it.cammino.risuscito.viewmodels.SimpleIndexViewModel
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AddToDropDownMenu(
     fragment: Fragment,
@@ -404,7 +402,6 @@ fun AddToDropDownMenu(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PassaggesDropDownMenu(
     menuExpanded: Boolean,
@@ -690,7 +687,6 @@ val barreDropDownMenu =
         DropDownMenuItem.BARRE_RESET to emptyList()
     )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CantoDropDownMenu(
     menu: Map<DropDownMenuItem, List<DropDownMenuItem>>,

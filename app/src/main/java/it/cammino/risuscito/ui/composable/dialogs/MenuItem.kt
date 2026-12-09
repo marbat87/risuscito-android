@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import it.cammino.risuscito.R
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MenuExpandableItem(
     text: String,
@@ -67,7 +66,6 @@ fun MenuExpandableItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MenuSimpleItem(
     textRes: Int,
@@ -98,7 +96,6 @@ fun MenuSimpleItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MenuCheckableItem(
     text: String,

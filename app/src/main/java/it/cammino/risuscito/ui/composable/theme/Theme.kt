@@ -2,7 +2,6 @@ package it.cammino.risuscito.ui.composable.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -243,7 +242,6 @@ private val highContrastDarkColorScheme = darkColorScheme(
     surfaceContainerHighest = RisuscitoColor.surfaceContainerHighestDarkHighContrast,
 )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RisuscitoTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

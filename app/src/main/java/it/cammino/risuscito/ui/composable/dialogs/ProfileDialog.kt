@@ -181,7 +181,6 @@ fun ClassicProfileDialog(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ProfileDialogContent(
     viewModel: SharedProfileViewModel,
@@ -288,7 +287,6 @@ fun ProfileDialogImage(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ProfileDialogAccountOptions(
     loggedIn: Boolean = false,
@@ -326,7 +324,6 @@ fun ProfileDialogAccountOptions(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ProfileDialogSettingsOptions(
     onItemClick: (ProfileMenuItem) -> Unit

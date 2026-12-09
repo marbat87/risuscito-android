@@ -166,7 +166,9 @@ class CreaListaActivity : ThemeableActivity() {
                         .distinctUntilChanged()
                         .collect {
                             Log.d(TAG, "mCreaListaViewModel.tempTitle.value: $it")
-                            inputState.edit { replace(0, length, it) }
+                            if (inputState.text.toString() != it) {
+                                inputState.edit { replace(0, length, it) }
+                            }
                         }
                 }
 
@@ -304,9 +306,8 @@ class CreaListaActivity : ThemeableActivity() {
                                             label = { Text(stringResource(R.string.list_title)) },
                                             modifier = Modifier
                                                 .padding(
-                                                    bottom = 12.dp,
-                                                    start = layoutMinMargins(),
-                                                    end = layoutMinMargins()
+                                                    vertical = 12.dp,
+//                                                    horizontal = layoutMinMargins(),
                                                 )
                                                 .fillMaxWidth(),
                                             state = inputState,

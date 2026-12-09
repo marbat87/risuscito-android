@@ -440,10 +440,7 @@ class ListaPredefinitaFragment : Fragment(), ActionModeFragment, FabActionsFragm
             titoloPosizione = title,
             idPosizione = position,
             tagPosizione = tag,
-            isMultiple = if (mCantiViewModel.defaultListaId == 2)
-                (position == 4 || position == 3)
-            else
-                false,
+            isMultiple = mCantiViewModel.defaultListaId == 2 && (position == 4 || position == 3),
             posizioni = listItem
         )
     }

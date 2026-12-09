@@ -359,7 +359,8 @@ open class CantoFragment : Fragment() {
                                                     playButtonMode = playButtonMode,
                                                     playButtonAnimated = playButtonAnimated.value,
                                                     onPlayButtonClick = {
-                                                        val browser = mMainActivity?.getMediaBrowser()
+                                                        val browser =
+                                                            mMainActivity?.getMediaBrowser()
                                                         val isPlaying = browser?.isPlaying ?: false
                                                         Log.d(
                                                             TAG,
@@ -459,7 +460,8 @@ open class CantoFragment : Fragment() {
                             }
                         }
 
-                        InvisibleOverlay(visible = fabExpanded.value,
+                        InvisibleOverlay(
+                            visible = fabExpanded.value,
                             onOverlayClick = { fabExpanded.value = false })
 
                     }
@@ -657,8 +659,13 @@ open class CantoFragment : Fragment() {
         super.onDestroyView()
         Log.d(TAG, "onDestroyView()")
         stopSeekbarUpdate()
-        mExecutorService.shutdown()
+//        mExecutorService.shutdown()
         showScrolling(false)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        mExecutorService.shutdown()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -769,9 +776,9 @@ open class CantoFragment : Fragment() {
         }
 
         mainActivityViewModel.medatadaCompat.observe(viewLifecycleOwner) {
-            updateSeekBarValueTo(
-                mMainActivity?.getMediaBrowser()?.duration?.toFloat() ?: 0f
-            )
+            mMainActivity?.getMediaBrowser()?.duration?.takeIf { it > 0 }?.let { duration ->
+                updateSeekBarValueTo(duration.toFloat())
+            }
             enableSeekbar(true)
         }
 
@@ -783,7 +790,7 @@ open class CantoFragment : Fragment() {
 
             val browser = mMainActivity?.getMediaBrowser()
             val isPlayingOrPaused = browser?.playWhenReady == true &&
-                (browser.playbackState == Player.STATE_READY || browser.playbackState == Player.STATE_BUFFERING)
+                    (browser.playbackState == Player.STATE_READY || browser.playbackState == Player.STATE_BUFFERING)
 
             enableSeekbar(isPlayingOrPaused)
 
@@ -792,12 +799,16 @@ open class CantoFragment : Fragment() {
                     TAG,
                     "onConnected: duration ${it.duration}"
                 )
-                updateSeekBarValueTo(it.duration.toFloat())
+                if (it.duration > 0) {
+                    updateSeekBarValueTo(it.duration.toFloat())
+                }
                 Log.d(
                     TAG,
                     "onConnected: currentPosition ${it.currentPosition}"
                 )
-                updateSeekBarValue(it.currentPosition.toFloat())
+                if (it.currentPosition >= 0) {
+                    updateSeekBarValue(it.currentPosition.toFloat())
+                }
             }
         }
 
@@ -847,6 +858,11 @@ open class CantoFragment : Fragment() {
         enableMusicControls(mCantiViewModel.mostraAudio)
         when (state) {
             Player.STATE_READY -> {
+                mMainActivity?.getMediaBrowser()?.let { browser ->
+                    if (browser.duration > 0) {
+                        updateSeekBarValueTo(browser.duration.toFloat())
+                    }
+                }
                 val isPlaying = mMainActivity?.getMediaBrowser()?.isPlaying ?: false
                 if (!isPlaying) {
                     stopSeekbarUpdate()
@@ -1254,6 +1270,9 @@ open class CantoFragment : Fragment() {
     private fun updateProgress() {
         val browser = mMainActivity?.getMediaBrowser() ?: return
         val currentPosition = browser.currentPosition
+        if (browser.duration > 0 && seekBarMaxValue.floatValue != browser.duration.toFloat()) {
+            updateSeekBarValueTo(browser.duration.toFloat())
+        }
         enableSeekbar(true)
         updateSeekBarValue(currentPosition.toFloat())
     }
@@ -1265,15 +1284,15 @@ open class CantoFragment : Fragment() {
 
     private fun updateSeekBarValue(value: Float) {
         Log.d(TAG, "updateSeekBarValue: $value")
-        if (value < seekBarMaxValue.floatValue) {
+        if (value <= seekBarMaxValue.floatValue) {
             seekBarValue.floatValue = value
             updateTimeText(value)
         }
     }
 
     private fun updateSeekBarValueTo(valueTo: Float) {
-        Log.d(TAG, "updateSeekBarValueTo: $valueTo")
         if (valueTo > 0F) {
+            Log.d(TAG, "updateSeekBarValueTo: $valueTo")
             seekBarMaxValue.floatValue = valueTo
         }
     }
@@ -1350,7 +1369,8 @@ open class CantoFragment : Fragment() {
 
         val lang = requireContext().systemLocale.language.lowercase()
         if (lang in USESMINSCALE) {
-            convMin = cambioAccordi.diffSemiToniMin(mCantiViewModel.primaNota, mCantiViewModel.notaCambio)
+            convMin =
+                cambioAccordi.diffSemiToniMin(mCantiViewModel.primaNota, mCantiViewModel.notaCambio)
         }
 
         if (convMap != null) {

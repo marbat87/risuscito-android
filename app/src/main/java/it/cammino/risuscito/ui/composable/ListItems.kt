@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
@@ -85,7 +84,6 @@ fun BottomSheetItem(infoItem: ResolveInfo, pm: PackageManager, onItemClick: (Res
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SimpleListItem(
     ctx: Context,
@@ -175,7 +173,6 @@ fun SimpleListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HistoryListItem(
     ctx: Context,
@@ -246,7 +243,6 @@ fun HistoryListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ExpandableListItem(
     ctx: Context,
@@ -297,7 +293,6 @@ fun ExpandableListItem(
 
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ListTitleItem(titleRes: Int) {
     ListItem(
@@ -312,7 +307,6 @@ fun ListTitleItem(titleRes: Int) {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ListExpandableTitle(
     item: RisuscitoListItem,
@@ -367,7 +361,6 @@ fun ListExpandableTitle(
 
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PassageListItem(
     item: RisuscitoListItem,
@@ -404,7 +397,6 @@ fun PassageListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CheckableListItem(
     item: RisuscitoListItem,
@@ -436,7 +428,6 @@ fun CheckableListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RadioListItem(
     titleItem: String,
@@ -460,7 +451,6 @@ fun RadioListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NotableListItem(
     item: ListaPersonalizzataRisuscitoListItem,
@@ -524,7 +514,6 @@ fun NotableListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PosizioneListItem(
     titoloPosizione: String,
@@ -564,7 +553,7 @@ fun PosizioneListItem(
                     itemsCount = posizioni.size
                 )
             }
-            if (!posizioni.isEmpty() && !isMultiple) {
+            if (posizioni.isNotEmpty() && !isMultiple) {
                 Spacer(modifier = Modifier.padding(5.dp))
             }
             if (posizioni.isEmpty() || isMultiple) {
@@ -584,7 +573,6 @@ fun PosizioneListItem(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DraggableDismissableListItem(
     modifier: Modifier,

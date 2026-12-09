@@ -22,6 +22,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.session.MediaBrowser
 import androidx.media3.session.SessionToken
 import androidx.preference.PreferenceManager
@@ -126,11 +127,15 @@ abstract class ThemeableActivity : AppCompatActivity() {
         val sessionToken = SessionToken(this, ComponentName(this, MusicService::class.java))
         val browserFuture = MediaBrowser.Builder(this, sessionToken).buildAsync()
         browserFuture.addListener({
-            mMediaBrowser = browserFuture.get()
-            mMediaBrowser?.addListener(mPlayerListener)
-            mViewModel.lastPlaybackState.value = mMediaBrowser?.playbackState
-            mViewModel.isPlaying.value = mMediaBrowser?.isPlaying
-            mViewModel.playerConnected.value = true
+            if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+                mMediaBrowser = browserFuture.get()
+                mMediaBrowser?.addListener(mPlayerListener)
+                mViewModel.lastPlaybackState.value = mMediaBrowser?.playbackState
+                mViewModel.isPlaying.value = mMediaBrowser?.isPlaying
+                mViewModel.playerConnected.value = true
+            } else {
+                browserFuture.get().release()
+            }
         }, ContextCompat.getMainExecutor(this))
     }
 
@@ -585,6 +590,11 @@ abstract class ThemeableActivity : AppCompatActivity() {
         override fun onMediaMetadataChanged(metadata: MediaMetadata) {
             Log.d(TAG, "onMediaMetadataChanged")
             mViewModel.medatadaCompat.value = metadata
+        }
+
+        override fun onTimelineChanged(timeline: Timeline, reason: Int) {
+            Log.d(TAG, "onTimelineChanged: reason $reason")
+            mViewModel.lastPlaybackState.value = mMediaBrowser?.playbackState
         }
     }
 

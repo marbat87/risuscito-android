@@ -11,12 +11,12 @@ plugins {
 android {
 
     compileSdk = 37
+    compileSdkMinor = 2
     buildToolsVersion = "37.0.0"
     defaultConfig {
         applicationId = "it.cammino.risuscito"
         minSdk = 24
         targetSdk = 37
-        multiDexEnabled = true
         versionCode = 6113
         versionName = "6.1.0"
 
@@ -65,7 +65,7 @@ android {
 
 kotlin {
     compilerOptions {
-        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2
     }
 }
 
@@ -96,8 +96,8 @@ dependencies {
     implementation("androidx.room:room-runtime:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.11.1")
     implementation("androidx.preference:preference-ktx:1.2.1")
     //noinspection LoginCredentials
     implementation("com.google.android.gms:play-services-auth:22.0.0")
@@ -107,7 +107,7 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
     //noinspection LoginCredentials
     implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
-    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-storage")
     //noinspection LoginCredentials
@@ -133,9 +133,9 @@ dependencies {
     implementation("io.github.mflisar.composepreferences:screen-list:${composepreferences}")
     implementation("io.github.fornewid:material-motion-compose-core:2.0.1")
 
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     // Material Design 3
-    implementation("androidx.compose.material3:material3:1.5.0-beta02")
+    implementation("androidx.compose.material3:material3:1.5.0")
     // Android Studio Preview support
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.ui:ui")
