@@ -17,7 +17,7 @@ android {
         applicationId = "it.cammino.risuscito"
         minSdk = 24
         targetSdk = 37
-        versionCode = 6113
+        versionCode = 6114
         versionName = "6.1.0"
 
     }
